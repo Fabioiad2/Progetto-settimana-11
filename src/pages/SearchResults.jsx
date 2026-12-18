@@ -13,7 +13,7 @@ function SearchResults() {
   const [sortBy, setSortBy] = useState("relevance")
   const name = searchParams.get("q") ?? ""
   const query = useGetResearchSongQuery(name, { skip: !name })
-  const results = query.data?.data ?? []
+  const results = query.currentData?.data ?? []
 
   const sortedResults =
     sortBy === "title"
@@ -26,7 +26,7 @@ function SearchResults() {
     return <h2>Inserisci un testo da cercare</h2>
   }
 
-  if (query.isLoading) {
+  if (query.isFetching) {
     return (
       <div className="d-flex justify-content-center my-5">
         <Spinner animation="border" role="status" variant="primary">
@@ -34,6 +34,10 @@ function SearchResults() {
         </Spinner>
       </div>
     )
+  }
+
+  if (query.isError) {
+    return <h2 className="my-4">Errore durante la ricerca. Riprova più tardi.</h2>
   }
 
   return <>

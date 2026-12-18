@@ -10,14 +10,14 @@ function Artist() {
   const { nome } = useParams()
   const dispatch = useDispatch()
   const query = useGetResearchSongQuery(nome, { skip: !nome })
-  const results = query.data?.data ?? []
+  const results = query.currentData?.data ?? []
   const normalizedName = nome?.toLowerCase() ?? ""
   const artist =
     results.find((t) => t.artist?.name?.toLowerCase() === normalizedName)?.artist ??
     results[0]?.artist
   const topSongs = useGetArtistTopSongsQuery(artist?.id, { skip: !artist?.id })
 
-  if (query.isLoading || topSongs.isLoading) {
+  if (query.isFetching || topSongs.isFetching) {
     return (
       <div className="d-flex justify-content-center my-5">
         <Spinner animation="border" role="status">
@@ -31,16 +31,19 @@ function Artist() {
     return <h2 className="my-4">Artista non trovato</h2>
   }
 
-  const songs = topSongs.data?.data ?? []
+  const songs = topSongs.currentData?.data ?? []
+  const artistImage = artist.picture_medium || artist.picture_small || artist.picture
 
   return (
     <>
       <div className="my-4 text-center">
-        <img
-          src={artist.picture_medium}
-          alt={artist.name}
-          style={{ width: "180px", borderRadius: "50%" }}
-        />
+        {artistImage && (
+          <img
+            src={artistImage}
+            alt={artist.name}
+            style={{ width: "180px", borderRadius: "50%" }}
+          />
+        )}
         <h2>{artist.name}</h2>
       </div>
       {songs.length === 0 ? (
@@ -51,7 +54,7 @@ function Artist() {
           {songs.map((obj, i) => (
             <Col key={obj.id} sm={12} md={4}>
               <Card
-                image={obj.album.cover}
+                image={obj.album?.cover}
                 artistName={artist.name}
                 artistId={artist.id}
                 songId={obj.id}

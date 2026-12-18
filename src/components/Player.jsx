@@ -52,7 +52,7 @@ function Player() {
   const onEnded = () => {
     if (repeat) {
       audioRef.current.currentTime = 0
-      audioRef.current.play()
+      audioRef.current.play().catch(() => {})
     } else {
       dispatch(next())
     }
@@ -72,6 +72,10 @@ function Player() {
       <audio
         ref={audioRef}
         src={song?.preview}
+        onLoadStart={() => {
+          setCurrentTime(0)
+          setDuration(0)
+        }}
         onTimeUpdate={(e) => setCurrentTime(e.target.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.target.duration)}
         onEnded={onEnded}
@@ -80,10 +84,10 @@ function Player() {
       <div className="pl-song">
         {song && (
           <>
-            <img src={song.album.cover} alt="" />
+            <img src={song.album?.cover} alt="" />
             <div className="pl-song-info">
               <strong>{song.title}</strong>
-              <small>{song.artist.name}</small>
+              <small>{song.artist?.name}</small>
             </div>
           </>
         )}

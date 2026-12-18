@@ -5,23 +5,24 @@ import darkModeReducer from './darkModeSlice.js'
 import playerReducer from './playerSlice.js'
 import songApi from './songapi.js'
 
-const loadState = () => {
+const loadArray = (key) => {
   try {
-    const liked = localStorage.getItem('liked')
-    const recent = localStorage.getItem('recent')
-    return {
-      liked: liked ? JSON.parse(liked) : [],
-      recent: recent ? JSON.parse(recent) : [],
-    }
+    const raw = localStorage.getItem(key)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
   } catch {
-    return undefined
+    return []
   }
 }
 
-const saveState = (state) => {
+const loadState = () => ({
+  liked: loadArray('liked'),
+  recent: loadArray('recent'),
+})
+
+const saveKey = (key, value) => {
   try {
-    localStorage.setItem('liked', JSON.stringify(state.liked))
-    localStorage.setItem('recent', JSON.stringify(state.recent))
+    localStorage.setItem(key, JSON.stringify(value))
   } catch {
     // ignora errori di storage
   }
@@ -40,6 +41,17 @@ export const store = configureStore({
     getDefaultMiddleware().concat(songApi.middleware),
 })
 
+let prevLiked = store.getState().liked
+let prevRecent = store.getState().recent
+
 store.subscribe(() => {
-  saveState(store.getState())
+  const { liked, recent } = store.getState()
+  if (liked !== prevLiked) {
+    prevLiked = liked
+    saveKey('liked', liked)
+  }
+  if (recent !== prevRecent) {
+    prevRecent = recent
+    saveKey('recent', recent)
+  }
 })

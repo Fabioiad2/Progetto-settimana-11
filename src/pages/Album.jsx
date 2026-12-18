@@ -17,9 +17,9 @@ function Album() {
   const dispatch = useDispatch()
   const { queue, index, isPlaying } = useSelector((s) => s.player)
   const liked = useSelector((s) => s.liked)
-  const { data: album, isLoading, error } = useGetAlbumDetailQuery(id, { skip: !id })
+  const { currentData: album, isFetching, error } = useGetAlbumDetailQuery(id, { skip: !id })
 
-  if (isLoading) {
+  if (isFetching) {
     return (
       <div className="d-flex justify-content-center my-5">
         <Spinner animation="border" role="status">
@@ -117,7 +117,7 @@ function Album() {
                 key={track.id}
                 className="d-flex align-items-center justify-content-between gap-3 bg-transparent text-reset border-secondary-subtle px-2 py-2"
               >
-                <div className="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+                <div className="d-flex align-items-center gap-3 flex-grow-1" style={{ minWidth: 0 }}>
                   <Button
                     variant="link"
                     className="p-0 text-reset"

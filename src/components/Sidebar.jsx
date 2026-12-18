@@ -27,7 +27,7 @@ function Sidebar({ show = false, onHide = () => {} }) {
     <Form onSubmit={onSubmit} className="sb-search">
       <InputGroup size="sm">
         <FormControl
-          placeholder="Cerca (min. 3 caratteri)"
+          placeholder="Cerca brani o artisti..."
           value={searchParams}
           onChange={(e) => setSearchParams(e.target.value)}
         />

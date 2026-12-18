@@ -191,6 +191,14 @@
   background: linear-gradient(to right, #111 var(--fill), rgba(0, 0, 0, 0.2) var(--fill));
 }
 
+[data-bs-theme="light"] .pl-range::-moz-range-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-bs-theme="light"] .pl-range::-moz-range-progress {
+  background: #111;
+}
+
 @media (max-width: 768px) {
   .app-player {
     grid-template-columns: 1fr;
