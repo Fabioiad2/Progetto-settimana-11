@@ -1,6 +1,7 @@
 import { useState } from "react"
-import { Button, Form, FormControl } from "react-bootstrap"
+import { Button, Form, FormControl, InputGroup } from "react-bootstrap"
 import { Link, useNavigate } from "react-router"
+import { FaHeadphones, FaHome, FaHeart } from "react-icons/fa"
 
 function Sidebar() {
   const navigate = useNavigate()
@@ -9,14 +10,23 @@ function Sidebar() {
     e.preventDefault()
     navigate(`search/${searchParams}`)
   }
-  return <div>
-    <h1>SpotiFake</h1>
-    <Link to={'preferiti'}>Preferiti</Link>
-    <Form onSubmit={onSubmit}>
-    <FormControl onChange={(e)=>setSearchParams(e.target.value)}/>
-      <Button type="submit">Cerca</Button>
+  return <aside className="app-sidebar">
+    <Link to="/" className="sb-logo"><FaHeadphones size={30} /> Spoticode</Link>
+    <Link to="/" className="sb-link"><FaHome size={20} /> Home</Link>
+    <Link to={'preferiti'} className="sb-link"><FaHeart size={20} /> Preferiti</Link>
+    <Form onSubmit={onSubmit} className="sb-search">
+      <InputGroup size="sm">
+        <FormControl placeholder="Cerca (min. 3 caratteri)" onChange={(e)=>setSearchParams(e.target.value)}/>
+        <Button type="submit" variant="outline-secondary">GO</Button>
+      </InputGroup>
     </Form>
+    <div className="sb-bottom">
+      <Button variant="light">Sign Up</Button>
+      <Button variant="outline-light">Login</Button>
+      <div className="sb-legal"><a href="#">Cookie Policy</a> | <a href="#">Privacy</a></div>
     </div>
+  </aside>
 }
 
 export default Sidebar
+

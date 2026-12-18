@@ -1,0 +1,126 @@
+﻿:root,
+[data-bs-theme="dark"] {
+  --sp-bg-start: #2f4a72;
+  --sp-bg-end: #0b111b;
+  --sp-sidebar: #000;
+  --sp-player: #282828;
+  --sp-text: #fff;
+  --sp-muted: #9aa4b2;
+  --sp-accent: #0d6efd;
+  --sidebar-w: 240px;
+  --player-h: 90px;
+}
+
+[data-bs-theme="light"] {
+  --sp-bg-start: #cfe0f7;
+  --sp-bg-end: #f5f7fb;
+  --sp-sidebar: #fff;
+  --sp-player: #e6e9ef;
+  --sp-text: #111;
+  --sp-muted: #5b6676;
+}
+
+body {
+  margin: 0;
+  color: var(--sp-text);
+  background: linear-gradient(90deg, var(--sp-bg-start) 0%, var(--sp-bg-end) 55%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+
+a { color: inherit; }
+
+/* ---------- Layout ---------- */
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  background: var(--sp-sidebar);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 40;
+  overflow-y: auto;
+}
+.app-main {
+  margin-left: var(--sidebar-w);
+  padding: 70px 24px calc(var(--player-h) + 24px);
+  min-height: 100vh;
+}
+.app-topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.app-player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--player-h);
+  background: var(--sp-player);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 0 16px 0 calc(var(--sidebar-w) + 16px);
+  z-index: 30;
+}
+
+/* ---------- Sidebar ---------- */
+.sb-logo { display: flex; align-items: center; gap: 8px; font-size: 1.6rem; font-weight: 700; color: #fff; text-decoration: none; }
+[data-bs-theme="light"] .sb-logo { color: #000; }
+.sb-link { display: flex; align-items: center; gap: 10px; color: var(--sp-muted); text-decoration: none; font-weight: 600; }
+.sb-link:hover { color: var(--sp-text); }
+.sb-search .form-control { background: #1b1b1b; border-color: #333; color: #fff; font-size: .8rem; }
+.sb-search .btn { font-size: .75rem; }
+.sb-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.sb-bottom .btn { width: 100%; border-radius: 50px; font-weight: 600; }
+.sb-legal { font-size: .8rem; color: var(--sp-muted); }
+.sb-legal a { text-decoration: none; }
+
+/* ---------- Topbar ---------- */
+.tb-links { display: flex; gap: 32px; flex: 1; justify-content: center; }
+.tb-links a { font-size: .7rem; font-weight: 700; letter-spacing: .5px; color: var(--sp-muted); text-decoration: none; text-transform: uppercase; }
+.tb-links a:hover { color: var(--sp-text); }
+.theme-toggle { border-radius: 50%; width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- Player ---------- */
+.pl-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pl-buttons { display: flex; align-items: center; gap: 22px; color: var(--sp-muted); }
+.pl-buttons .btn { color: inherit; padding: 0; border: 0; }
+.pl-play { font-size: 2.4rem; color: var(--sp-text) !important; }
+.pl-progress { display: flex; align-items: center; gap: 10px; font-size: .75rem; color: var(--sp-muted); }
+.pl-progress .progress { width: 260px; height: 4px; }
+.pl-volume { width: 110px; }
+.pl-volume .progress { height: 5px; }
+
+/* ---------- Cards / sections ---------- */
+.song-card { background: transparent !important; border: 0 !important; text-align: center; color: var(--sp-text); margin-bottom: 24px; }
+.song-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.song-card .card-body { padding: 8px 0; }
+.song-card .meta { font-size: .8rem; font-weight: 700; margin: 2px 0; }
+.song-card .meta a { text-decoration: underline dotted; }
+.song-card .heart { color: var(--sp-text); font-size: 1.1rem; }
+.page-title { font-weight: 600; margin: 8px 0 20px; }
+
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .app-sidebar { display: none; }
+  .tb-links { display: none; }
+  .app-topbar { justify-content: flex-end; }
+}
+

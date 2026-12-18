@@ -6,9 +6,9 @@ import Player from './Player.jsx'
 function Layout() {
   return (
     <>
-      <FakeNavbar />
       <Sidebar />
-      <main>
+      <FakeNavbar />
+      <main className="app-main">
         <Outlet />
       </main>
       <Player />

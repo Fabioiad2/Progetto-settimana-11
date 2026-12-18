@@ -29,7 +29,7 @@ function SearchResults() {
       <RowCard>
         {results.map(obj=>{
           return <Col key={obj.id} sm={12} md={4}>
-          <Card image={obj.album.cover} artistName={obj.artist.name} title={obj.title}/>
+          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} title={obj.title}/>
           </Col>
         })}
       </RowCard>
