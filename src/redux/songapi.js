@@ -8,8 +8,11 @@ const songApi = createApi({
     endpoints: (builder) => ({
         getResearchSong: builder.query({
             query: (songName) => `search?q=${songName}`
-        })
+        }),
+         getArtistDetail: builder.query({
+            query: (songName) => `artist/${songName}`
+        }),
     })
 })
-export const { useGetResearchSongQuery } = songApi
+export const { useGetResearchSongQuery, useGetArtistDetailQuery } = songApi
 export default songApi
