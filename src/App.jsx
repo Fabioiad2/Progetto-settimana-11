@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import SearchResults from './pages/SearchResults.jsx'
 import Favorites from './pages/Favorites.jsx'
 import Album from './pages/Album.jsx'
+import Artist from './pages/Artist.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -13,9 +14,10 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="search" element={<SearchResults />} />
+        <Route path="search/:name" element={<SearchResults />} />
         <Route path="preferiti" element={<Favorites />} />
-        <Route path="album" element={<Album />} />
+        <Route path="album:name" element={<Album />} />
+        <Route path="artista/:name" element={<Artist />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
