@@ -12,7 +12,16 @@ const songApi = createApi({
          getArtistDetail: builder.query({
             query: (songName) => `artist/${songName}`
         }),
+         getpop: builder.query({
+            query: () => `search?q=pop`
+        }),
+         getrock: builder.query({
+            query: () => `search?q=rock`
+        }),
+         gethiphop: builder.query({
+            query: () => `search?q=hiphop`
+        }),
     })
 })
-export const { useGetResearchSongQuery, useGetArtistDetailQuery } = songApi
+export const { useGetResearchSongQuery, useGetArtistDetailQuery, useGetpopQuery, useGetrockQuery, useGethiphopQuery } = songApi
 export default songApi
