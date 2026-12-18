@@ -114,3 +114,37 @@
 [data-bs-theme="light"] .sb-offcanvas .btn-close {
   filter: none;
 }
+
+[data-bs-theme="light"] .sb-link {
+  color: #3a4250;
+}
+
+[data-bs-theme="light"] .sb-link:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-bs-theme="light"] .sb-search .form-control {
+  background: rgba(0, 0, 0, 0.06);
+  color: #111;
+}
+
+[data-bs-theme="light"] .sb-search .form-control::placeholder {
+  color: #5b6676;
+}
+
+[data-bs-theme="light"] .sb-search .form-control:focus {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: #111;
+  color: #111;
+}
+
+[data-bs-theme="light"] .sb-search .btn {
+  background: rgba(0, 0, 0, 0.08);
+  color: #111;
+}
+
+[data-bs-theme="light"] .sb-search .btn:hover {
+  background: #111;
+  color: #fff;
+}

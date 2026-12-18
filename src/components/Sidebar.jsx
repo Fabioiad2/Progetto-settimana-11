@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { Button, Form, FormControl, InputGroup, Offcanvas } from "react-bootstrap"
 import { Link, useNavigate } from "react-router"
+import { useSelector } from "react-redux"
 import { FaHeadphones, FaHome, FaHeart } from "react-icons/fa"
 import "./Sidebar.css"
 
 function Sidebar({ show = false, onHide = () => {} }) {
   const navigate = useNavigate()
+  const darkMode = useSelector((s) => s.darkMode)
   const [searchParams, setSearchParams] = useState('')
   const onSubmit = (e)=>{
     e.preventDefault()
@@ -25,15 +27,15 @@ function Sidebar({ show = false, onHide = () => {} }) {
       </InputGroup>
     </Form>
     <div className="sb-bottom">
-      <Button variant="light">Sign Up</Button>
-      <Button variant="outline-light">Login</Button>
+      <Button variant={darkMode ? "light" : "dark"}>Sign Up</Button>
+      <Button variant={darkMode ? "outline-light" : "outline-dark"}>Login</Button>
       <div className="sb-legal"><a href="#">Cookie Policy</a> | <a href="#">Privacy</a></div>
     </div>
   </>
   return <>
     <aside className="app-sidebar d-none d-md-flex">{content}</aside>
     <Offcanvas show={show} onHide={onHide} className="sb-offcanvas d-md-none">
-      <Offcanvas.Header closeButton closeVariant="white" />
+      <Offcanvas.Header closeButton closeVariant={darkMode ? "white" : undefined} />
       <Offcanvas.Body className="d-flex flex-column gap-3">{content}</Offcanvas.Body>
     </Offcanvas>
   </>

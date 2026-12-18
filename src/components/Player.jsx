@@ -134,6 +134,7 @@ function Player() {
           style={{ "--fill": `${volume * 100}%` }}
         />
       </div>
+    
     </footer>
   )
 }
