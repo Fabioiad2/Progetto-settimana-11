@@ -227,3 +227,7 @@ a { color: inherit; }
 /* brano corrente: il pulsante resta visibile */
 .song-card.is-current .play-overlay { opacity: 1; transform: translateY(0); }
 .song-card.is-current .meta:first-of-type { color: #1db954; }
+
+.heart-btn { background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--sp-text); transition: transform .15s; }
+.heart-btn:hover { transform: scale(1.15); }
+.heart-btn.is-liked .heart { color: #1db954; }

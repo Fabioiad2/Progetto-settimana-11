@@ -32,7 +32,7 @@ function SearchResults() {
       <RowCard>
         {results.map((obj, i)=>{
           return <Col key={obj.id} sm={12} md={4} lg={3}>
-          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} songId={obj.id} title={obj.title} onPlay={() => dispatch(playQueue({ queue: results, index: i }))}/>
+          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} songId={obj.id} song={obj} title={obj.title} onPlay={() => dispatch(playQueue({ queue: results, index: i }))}/>
           </Col>
         })}
       </RowCard>

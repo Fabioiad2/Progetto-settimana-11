@@ -17,6 +17,7 @@ export default function SongSection({ title, query }) {
       {songs.map((obj, i) => (
         <Col key={obj.id} sm={12} md={4} lg={3}>
           <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} songId={obj.id} title={obj.title}
+            song={obj}
             onPlay={() => dispatch(playQueue({ queue: songs, index: i }))} />
         </Col>
       ))}

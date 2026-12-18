@@ -49,6 +49,7 @@ function Artist() {
                 artistName={artist.name}
                 artistId={artist.id}
                 songId={obj.id}
+                song={obj}
                 title={obj.title}
                 onPlay={() => dispatch(playQueue({ queue: songs, index: i }))}
               />

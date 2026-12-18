@@ -1,19 +1,26 @@
 ﻿import { Card as BootstrapCard, CardBody } from "react-bootstrap";
 import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { FaRegHeart, FaPlay, FaPause } from "react-icons/fa";
+import { FaHeart, FaRegHeart, FaPlay, FaPause } from "react-icons/fa";
 import { togglePlay } from "../redux/playerSlice";
+import { togglePreferiti } from "../redux/likedSlice";
 
-export default function Card({ image, artistName, artistId, title, songId, onPlay }) {
+export default function Card({ image, artistName, artistId, title, songId, song, onPlay }) {
   const dispatch = useDispatch();
   const { queue, index, isPlaying } = useSelector((s) => s.player);
+  const liked = useSelector((s) => s.liked);
   const isCurrent = songId !== undefined && queue[index]?.id === songId;
   const isCardPlaying = isCurrent && isPlaying;
+  const isLiked = songId !== undefined && liked.some((s) => s.id === songId);
 
   // se il brano e' gia' quello corrente: play/pausa, altrimenti lo fa partire
   const handleClick = () => {
     if (isCurrent) dispatch(togglePlay());
     else if (onPlay) onPlay();
+  };
+
+  const handleLike = () => {
+    if (song) dispatch(togglePreferiti(song));
   };
 
   return <BootstrapCard className={`song-card${isCurrent ? " is-current" : ""}${isCardPlaying ? " is-playing" : ""}`}>
@@ -45,7 +52,14 @@ export default function Card({ image, artistName, artistId, title, songId, onPla
           artistName
         )}
       </p>
-      <FaRegHeart className="heart" />
+      <button
+        type="button"
+        className={`heart-btn${isLiked ? " is-liked" : ""}`}
+        aria-label={isLiked ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+        onClick={handleLike}
+      >
+        {isLiked ? <FaHeart className="heart" /> : <FaRegHeart className="heart" />}
+      </button>
       </CardBody>
   </BootstrapCard>
 }
