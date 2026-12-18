@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, Form, FormControl, InputGroup, Offcanvas } from "react-bootstrap"
+import { Badge, Button, Form, FormControl, InputGroup, Offcanvas } from "react-bootstrap"
 import { Link, useNavigate } from "react-router"
 import { useSelector } from "react-redux"
 import { FaHeadphones, FaHome, FaHeart } from "react-icons/fa"
@@ -8,6 +8,7 @@ import "./Sidebar.css"
 function Sidebar({ show = false, onHide = () => {} }) {
   const navigate = useNavigate()
   const darkMode = useSelector((s) => s.darkMode)
+  const likedCount = useSelector((s) => s.liked.length)
   const [searchParams, setSearchParams] = useState('')
   const onSubmit = (e)=>{
     e.preventDefault()
@@ -19,7 +20,10 @@ function Sidebar({ show = false, onHide = () => {} }) {
   const content = <>
     <Link to="/" className="sb-logo" onClick={onHide}><FaHeadphones size={30} /> Spoticode</Link>
     <Link to="/" className="sb-link" onClick={onHide}><FaHome size={20} /> Home</Link>
-    <Link to={'preferiti'} className="sb-link" onClick={onHide}><FaHeart size={20} /> Preferiti</Link>
+    <Link to={'preferiti'} className="sb-link" onClick={onHide}>
+      <FaHeart size={20} /> Preferiti
+      <Badge bg="secondary" pill className="ms-auto">{likedCount}</Badge>
+    </Link>
     <Form onSubmit={onSubmit} className="sb-search">
       <InputGroup size="sm">
         <FormControl placeholder="Cerca (min. 3 caratteri)" onChange={(e)=>setSearchParams(e.target.value)}/>
@@ -33,8 +37,8 @@ function Sidebar({ show = false, onHide = () => {} }) {
     </div>
   </>
   return <>
-    <aside className="app-sidebar d-none d-md-flex">{content}</aside>
-    <Offcanvas show={show} onHide={onHide} className="sb-offcanvas d-md-none">
+    <aside className="app-sidebar">{content}</aside>
+    <Offcanvas show={show} onHide={onHide} className="sb-offcanvas sb-mobile-only">
       <Offcanvas.Header closeButton closeVariant={darkMode ? "white" : undefined} />
       <Offcanvas.Body className="d-flex flex-column gap-3">{content}</Offcanvas.Body>
     </Offcanvas>

@@ -6,7 +6,7 @@ import { togglePlay } from "../redux/playerSlice";
 import { togglePreferiti } from "../redux/likedSlice";
 import "./Card.css";
 
-export default function Card({ image, artistName, artistId, title, songId, song, onPlay }) {
+export default function Card({ image, artistName, title, songId, song, onPlay }) {
   const dispatch = useDispatch();
   const { queue, index, isPlaying } = useSelector((s) => s.player);
   const liked = useSelector((s) => s.liked);
@@ -47,8 +47,8 @@ export default function Card({ image, artistName, artistId, title, songId, song,
       <p className="meta">Track: &ldquo;{title}&rdquo;</p>
       <p className="meta">
         Artist:{" "}
-        {artistId ? (
-          <Link to={`/artist/${artistId}`}>{artistName}</Link>
+        {artistName ? (
+          <Link to={`/artista/${encodeURIComponent(artistName)}`}>{artistName}</Link>
         ) : (
           artistName
         )}

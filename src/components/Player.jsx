@@ -12,6 +12,7 @@ import {
   FaVolumeMute,
 } from "react-icons/fa"
 import { next, prev, togglePlay, toggleRepeat } from "../redux/playerSlice"
+import { addRecent } from "../redux/recentSlice"
 import "./Player.css"
 
 const formatTime = (s) => {
@@ -32,9 +33,13 @@ function Player() {
   useEffect(() => {
     const audio = audioRef.current
     if (!audio || !song) return
-    if (isPlaying) audio.play().catch(() => {})
-    else audio.pause()
-  }, [song, isPlaying])
+    if (isPlaying) {
+      audio.play().catch(() => {})
+      dispatch(addRecent(song))
+    } else {
+      audio.pause()
+    }
+  }, [song, isPlaying, dispatch])
 
   useEffect(() => {
     audioRef.current.volume = volume

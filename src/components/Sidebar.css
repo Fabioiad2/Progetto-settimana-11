@@ -148,3 +148,17 @@
   background: #111;
   color: #fff;
 }
+
+.sb-mobile-only {
+  display: none;
+}
+
+@media (max-width: 936px) {
+  .app-sidebar {
+    display: none;
+  }
+
+  .sb-mobile-only {
+    display: block;
+  }
+}

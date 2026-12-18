@@ -3,14 +3,15 @@ import { useDispatch } from "react-redux"
 import { Col, Spinner } from "react-bootstrap"
 import Card from "../components/Card"
 import RowCard from "../components/RowCard"
-import { useGetArtistDetailQuery, useGetArtistTopSongsQuery } from "../redux/songapi"
+import { useGetArtistByNameQuery, useGetArtistTopSongsQuery } from "../redux/songapi"
 import { playQueue } from "../redux/playerSlice"
 
 function Artist() {
-  const { name } = useParams()
+  const { nome } = useParams()
   const dispatch = useDispatch()
-  const query = useGetArtistDetailQuery(name)
-  const topSongs = useGetArtistTopSongsQuery(name)
+  const query = useGetArtistByNameQuery(nome)
+  const artist = query.data?.data?.[0]
+  const topSongs = useGetArtistTopSongsQuery(artist?.id, { skip: !artist?.id })
 
   if (query.isLoading || topSongs.isLoading) {
     return (
@@ -22,11 +23,10 @@ function Artist() {
     )
   }
 
-  if (query.error || topSongs.error) {
+  if (query.error || topSongs.error || !artist) {
     return <h2 className="my-4">Artista non trovato</h2>
   }
 
-  const artist = query.data ?? {}
   const songs = topSongs.data?.data ?? []
 
   return (
@@ -39,7 +39,9 @@ function Artist() {
         />
         <h2>{artist.name}</h2>
       </div>
-      {songs.length > 0 && (
+      {songs.length === 0 ? (
+        <p className="text-center">Nessun brano trovato per questo artista.</p>
+      ) : (
         <RowCard>
           <h2 className="page-title">Top brani</h2>
           {songs.map((obj, i) => (
@@ -62,5 +64,3 @@ function Artist() {
 }
 
 export default Artist
-
-

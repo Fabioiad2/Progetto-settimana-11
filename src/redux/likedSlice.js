@@ -5,15 +5,14 @@ const likedSlice = createSlice({
   initialState: [],
   reducers: {
     togglePreferiti: (state, action) => {
-  const exist = state.some((s) => s.id === action.payload.id)
-  if (exist) {
-    return state.filter((s) => s.id !== action.payload.id)
-  }
-  state.push(action.payload)
-  console.log(state);
-  
-}
+      const exist = state.some((s) => s.id === action.payload.id)
+      if (exist) {
+        return state.filter((s) => s.id !== action.payload.id)
+      }
+      state.push(action.payload)
+    },
+    clearPreferiti: () => [],
   },
 })
-export const  {togglePreferiti} = likedSlice.actions
+export const { togglePreferiti, clearPreferiti } = likedSlice.actions
 export default likedSlice.reducer
