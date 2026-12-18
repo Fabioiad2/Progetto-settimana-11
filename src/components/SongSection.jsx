@@ -7,7 +7,7 @@ export default function SongSection({ title, query }) {
   if (isLoading) return <RowCard><h2 className="page-title">{title}</h2><p>Caricamento...</p></RowCard>
   if (error) return <RowCard><h2 className="page-title">{title}</h2><p>Errore nel caricamento dei dati</p></RowCard>
 
-  const songs = data?.data?.slice(0, 3) ?? []
+  const songs = data?.data?.slice(0, 4) ?? []
   return (
     <RowCard>
       <h2 className="page-title">{title}</h2>
