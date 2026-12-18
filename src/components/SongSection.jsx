@@ -1,4 +1,4 @@
-﻿import { Col } from "react-bootstrap"
+import { Col } from "react-bootstrap"
 import { useDispatch } from "react-redux"
 import Card from "../components/Card"
 import RowCard from "../components/RowCard"
@@ -16,7 +16,7 @@ export default function SongSection({ title, query }) {
       <h2 className="page-title">{title}</h2>
       {songs.map((obj, i) => (
         <Col key={obj.id} sm={12} md={4} lg={3}>
-          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} title={obj.title}
+          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} songId={obj.id} title={obj.title}
             onPlay={() => dispatch(playQueue({ queue: songs, index: i }))} />
         </Col>
       ))}

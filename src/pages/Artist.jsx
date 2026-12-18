@@ -48,6 +48,7 @@ function Artist() {
                 image={obj.album.cover}
                 artistName={artist.name}
                 artistId={artist.id}
+                songId={obj.id}
                 title={obj.title}
                 onPlay={() => dispatch(playQueue({ queue: songs, index: i }))}
               />
