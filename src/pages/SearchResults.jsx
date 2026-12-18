@@ -1,11 +1,14 @@
 import { useParams } from "react-router"
+import { useDispatch } from "react-redux"
 import { Col, Spinner } from "react-bootstrap"
 import Card from "../components/Card"
 import RowCard from "../components/RowCard"
 import { useGetResearchSongQuery } from "../redux/songapi"
+import { playQueue } from "../redux/playerSlice"
 
 function SearchResults() {
   const { name } = useParams()
+  const dispatch = useDispatch()
   const query = useGetResearchSongQuery(name)
   const results = query.data?.data ?? []
 
@@ -27,9 +30,9 @@ function SearchResults() {
     {results.length > 0 && <>
       <p>risultati trovati: {results.length}</p>
       <RowCard>
-        {results.map(obj=>{
+        {results.map((obj, i)=>{
           return <Col key={obj.id} sm={12} md={4} lg={3}>
-          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} title={obj.title}/>
+          <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} title={obj.title} onPlay={() => dispatch(playQueue({ queue: results, index: i }))}/>
           </Col>
         })}
       </RowCard>
@@ -38,3 +41,4 @@ function SearchResults() {
 }
 
 export default SearchResults
+

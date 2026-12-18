@@ -1,11 +1,14 @@
 import { useParams } from "react-router"
+import { useDispatch } from "react-redux"
 import { Col, Spinner } from "react-bootstrap"
 import Card from "../components/Card"
 import RowCard from "../components/RowCard"
 import { useGetArtistDetailQuery, useGetArtistTopSongsQuery } from "../redux/songapi"
+import { playQueue } from "../redux/playerSlice"
 
 function Artist() {
   const { name } = useParams()
+  const dispatch = useDispatch()
   const query = useGetArtistDetailQuery(name)
   const topSongs = useGetArtistTopSongsQuery(name)
 
@@ -39,13 +42,14 @@ function Artist() {
       {songs.length > 0 && (
         <RowCard>
           <h2 className="page-title">Top brani</h2>
-          {songs.map((obj) => (
+          {songs.map((obj, i) => (
             <Col key={obj.id} sm={12} md={4}>
               <Card
                 image={obj.album.cover}
                 artistName={artist.name}
                 artistId={artist.id}
                 title={obj.title}
+                onPlay={() => dispatch(playQueue({ queue: songs, index: i }))}
               />
             </Col>
           ))}
@@ -56,3 +60,5 @@ function Artist() {
 }
 
 export default Artist
+
+
