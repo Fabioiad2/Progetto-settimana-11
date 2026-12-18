@@ -4,12 +4,14 @@ Applicazione web ispirata a Spotify realizzata con **React**, **Redux Toolkit** 
 
 ## Funzionalità implementate
 
-- **Home**: sezioni musicali per genere (*Pop*, *Rock*, *Hip Hop*) caricate tramite RTK Query.
-- **Ricerca**: barra di ricerca nella sidebar con navigazione su `/search/:name` e griglia dei risultati.
-- **Pagina Artista**: dettaglio artista e lista dei brani più popolari su `/artist/:name`.
-- **Preferiti**: aggiunta e rimozione dei brani tramite icona cuore sulle card (`likedSlice`) e pagina dedicata (`/preferiti`).
-- **Player audio**: player fisso in basso con `<audio>` nativo e coda di riproduzione (`playerSlice`), controlli play/pausa, precedente/successivo, ripeti, slider di avanzamento e volume.
-- **UI & Responsive**: sidebar fissa su desktop, menu Offcanvas su mobile, navbar superiore in stile glass, card con hover e pulsante play/pausa dinamico, e variabili CSS predisposte per tema chiaro/scuro (`data-bs-theme`).
+- **Home**: sezioni musicali per genere (*Pop*, *Rock*, *Hip Hop*) caricate tramite RTK Query e riga *Ascoltati di recente*.
+- **Ricerca**: barra di ricerca nella sidebar e nella barra mobile con navigazione su `/search?q=...`, griglia dei risultati e ordinamento (rilevanza, titolo A-Z, durata).
+- **Pagina Artista**: dettaglio artista e lista dei brani più popolari su `/artista/:nome`.
+- **Pagina Album**: dettaglio album su `/album/:id` con copertina, artista, anno, durata, «Riproduci album» e lista brani con preferiti.
+- **Preferiti**: aggiunta e rimozione dei brani tramite icona cuore sulle card (`likedSlice`), badge nella sidebar e nella barra mobile, e pagina `/preferiti` con conteggio, durata totale, «Riproduci tutti» e «Svuota».
+- **Persistenza**: preferiti e brani ascoltati di recente salvati in `localStorage` tramite `preloadedState` e `store.subscribe`.
+- **Player audio**: player fisso in basso con `<audio>` nativo e coda di riproduzione (`playerSlice`), controlli play/pausa, precedente/successivo, shuffle, ripeti, slider di avanzamento e volume.
+- **UI & Responsive**: sidebar fissa su desktop, barra superiore compatta e menu Offcanvas sotto i 936 px, card con hover e pulsante play/pausa dinamico, tema chiaro/scuro con `darkModeSlice` e applicazione immediata in `index.html` (`data-bs-theme`).
 
 ## Stack tecnologico
 
@@ -25,10 +27,10 @@ Applicazione web ispirata a Spotify realizzata con **React**, **Redux Toolkit** 
 | Rotta | Pagina | Stato |
 | --- | --- | --- |
 | `/` | `Home` | Attiva |
-| `/search/:name` | `SearchResults` | Attiva |
+| `/search?q=...` | `SearchResults` | Attiva |
 | `/preferiti` | `Favorites` | Attiva |
-| `/artist/:name` | `Artist` | Attiva |
-| `/album/:name` | `Album` | Placeholder |
+| `/artista/:nome` | `Artist` | Attiva |
+| `/album/:id` | `Album` | Attiva |
 | `*` | `NotFound` | Attiva |
 
 ## Struttura del progetto
@@ -55,6 +57,7 @@ src/
 │   ├── darkModeSlice.js
 │   ├── likedSlice.js
 │   ├── playerSlice.js
+│   ├── recentSlice.js
 │   ├── songapi.js
 │   └── store.js
 ├── App.jsx

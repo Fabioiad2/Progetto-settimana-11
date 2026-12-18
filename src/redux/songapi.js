@@ -9,14 +9,14 @@ const songApi = createApi({
         getResearchSong: builder.query({
             query: (songName) => `search?q=${encodeURIComponent(songName)}`
         }),
-         getArtistByName: builder.query({
-            query: (artistName) => `search/artist?q=${encodeURIComponent(artistName)}`
-        }),
-         getArtistDetail: builder.query({
+        getArtistDetail: builder.query({
             query: (artistId) => `artist/${artistId}`
         }),
         getArtistTopSongs: builder.query({
-            query: (artistId) => `artist/${artistId}/top/?limit=10`
+            query: (artistId) => `artist/${artistId}/top?limit=10`
+        }),
+        getAlbumDetail: builder.query({
+            query: (albumId) => `album/${albumId}`
         }),
          getpop: builder.query({
             query: () => `search?q=pop`
@@ -29,5 +29,5 @@ const songApi = createApi({
         }),
     })
 })
-export const { useGetResearchSongQuery, useGetArtistByNameQuery, useGetArtistDetailQuery, useGetArtistTopSongsQuery, useGetpopQuery, useGetrockQuery, useGethiphopQuery } = songApi
+export const { useGetResearchSongQuery, useGetArtistDetailQuery, useGetArtistTopSongsQuery, useGetAlbumDetailQuery, useGetpopQuery, useGetrockQuery, useGethiphopQuery } = songApi
 export default songApi

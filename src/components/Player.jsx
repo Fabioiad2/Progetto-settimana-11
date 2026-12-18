@@ -11,7 +11,7 @@ import {
   FaVolumeUp,
   FaVolumeMute,
 } from "react-icons/fa"
-import { next, prev, togglePlay, toggleRepeat } from "../redux/playerSlice"
+import { next, prev, togglePlay, toggleRepeat, toggleShuffle } from "../redux/playerSlice"
 import { addRecent } from "../redux/recentSlice"
 import "./Player.css"
 
@@ -23,9 +23,10 @@ const formatTime = (s) => {
 
 function Player() {
   const dispatch = useDispatch()
-  const { queue, index, isPlaying, repeat } = useSelector((s) => s.player)
+  const { queue, index, isPlaying, repeat, shuffle } = useSelector((s) => s.player)
   const song = queue[index]
   const audioRef = useRef(null)
+  const lastRecentIdRef = useRef(null)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.6)
@@ -35,7 +36,10 @@ function Player() {
     if (!audio || !song) return
     if (isPlaying) {
       audio.play().catch(() => {})
-      dispatch(addRecent(song))
+      if (lastRecentIdRef.current !== song.id) {
+        lastRecentIdRef.current = song.id
+        dispatch(addRecent(song))
+      }
     } else {
       audio.pause()
     }
@@ -87,7 +91,15 @@ function Player() {
 
       <div className="pl-controls">
         <div className="pl-buttons">
-          <Button variant="link" aria-label="Shuffle"><FaRandom /></Button>
+          <Button
+            variant="link"
+            aria-label="Shuffle"
+            aria-pressed={shuffle}
+            className={shuffle ? "pl-active" : ""}
+            onClick={() => dispatch(toggleShuffle())}
+          >
+            <FaRandom />
+          </Button>
           <Button variant="link" aria-label="Precedente" onClick={() => dispatch(prev())}>
             <FaStepBackward />
           </Button>

@@ -20,21 +20,20 @@ function Sidebar({ show = false, onHide = () => {} }) {
   const content = <>
     <Link to="/" className="sb-logo" onClick={onHide}><FaHeadphones size={30} /> Spoticode</Link>
     <Link to="/" className="sb-link" onClick={onHide}><FaHome size={20} /> Home</Link>
-    <Link to={'preferiti'} className="sb-link" onClick={onHide}>
+    <Link to="/preferiti" className="sb-link" onClick={onHide}>
       <FaHeart size={20} /> Preferiti
       <Badge bg="secondary" pill className="ms-auto">{likedCount}</Badge>
     </Link>
     <Form onSubmit={onSubmit} className="sb-search">
       <InputGroup size="sm">
-        <FormControl placeholder="Cerca (min. 3 caratteri)" onChange={(e)=>setSearchParams(e.target.value)}/>
+        <FormControl
+          placeholder="Cerca (min. 3 caratteri)"
+          value={searchParams}
+          onChange={(e) => setSearchParams(e.target.value)}
+        />
         <Button type="submit" variant="outline-secondary">GO</Button>
       </InputGroup>
     </Form>
-    <div className="sb-bottom">
-      <Button variant={darkMode ? "light" : "dark"}>Sign Up</Button>
-      <Button variant={darkMode ? "outline-light" : "outline-dark"}>Login</Button>
-      <div className="sb-legal"><a href="#">Cookie Policy</a> | <a href="#">Privacy</a></div>
-    </div>
   </>
   return <>
     <aside className="app-sidebar">{content}</aside>

@@ -53,6 +53,11 @@ export default function Card({ image, artistName, title, songId, song, onPlay })
           artistName
         )}
       </p>
+      {song?.album?.id && song?.album?.title && (
+        <p className="meta">
+          Album: <Link to={`/album/${song.album.id}`}>{song.album.title}</Link>
+        </p>
+      )}
       <button
         type="button"
         className={`heart-btn${isLiked ? " is-liked" : ""}`}

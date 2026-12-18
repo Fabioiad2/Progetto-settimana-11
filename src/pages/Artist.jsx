@@ -3,14 +3,18 @@ import { useDispatch } from "react-redux"
 import { Col, Spinner } from "react-bootstrap"
 import Card from "../components/Card"
 import RowCard from "../components/RowCard"
-import { useGetArtistByNameQuery, useGetArtistTopSongsQuery } from "../redux/songapi"
+import { useGetResearchSongQuery, useGetArtistTopSongsQuery } from "../redux/songapi"
 import { playQueue } from "../redux/playerSlice"
 
 function Artist() {
   const { nome } = useParams()
   const dispatch = useDispatch()
-  const query = useGetArtistByNameQuery(nome)
-  const artist = query.data?.data?.[0]
+  const query = useGetResearchSongQuery(nome, { skip: !nome })
+  const results = query.data?.data ?? []
+  const normalizedName = nome?.toLowerCase() ?? ""
+  const artist =
+    results.find((t) => t.artist?.name?.toLowerCase() === normalizedName)?.artist ??
+    results[0]?.artist
   const topSongs = useGetArtistTopSongsQuery(artist?.id, { skip: !artist?.id })
 
   if (query.isLoading || topSongs.isLoading) {
