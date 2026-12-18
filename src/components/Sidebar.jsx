@@ -2,13 +2,16 @@ import { useState } from "react"
 import { Button, Form, FormControl, InputGroup, Offcanvas } from "react-bootstrap"
 import { Link, useNavigate } from "react-router"
 import { FaHeadphones, FaHome, FaHeart } from "react-icons/fa"
+import "./Sidebar.css"
 
 function Sidebar({ show = false, onHide = () => {} }) {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useState('')
   const onSubmit = (e)=>{
     e.preventDefault()
-    navigate(`search/${searchParams}`)
+    const q = searchParams.trim()
+    if (!q) return
+    navigate(`/search?q=${encodeURIComponent(q)}`)
     onHide()
   }
   const content = <>

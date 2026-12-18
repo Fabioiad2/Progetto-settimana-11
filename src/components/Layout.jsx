@@ -3,6 +3,7 @@ import { Outlet } from 'react-router'
 import Sidebar from './Sidebar.jsx'
 import FakeNavbar from './FakeNavbar.jsx'
 import Player from './Player.jsx'
+import './Layout.css'
 
 function Layout() {
   const [showMenu, setShowMenu] = useState(false)

@@ -1,0 +1,120 @@
+.song-card {
+  background: transparent !important;
+  border: 0 !important;
+  text-align: center;
+  color: var(--sp-text);
+  margin-bottom: 24px;
+  padding: 12px;
+  border-radius: 10px !important;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.song-card:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-4px);
+}
+
+.song-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.song-card .card-body {
+  padding: 8px 0;
+}
+
+.song-card .meta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.song-card .meta a {
+  text-decoration: underline dotted;
+}
+
+.song-card .heart {
+  color: var(--sp-text);
+  font-size: 1.1rem;
+}
+
+.cover-wrap {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cover-wrap img {
+  display: block;
+  transition: transform 0.3s;
+}
+
+.song-card:hover .cover-wrap img {
+  transform: scale(1.03);
+}
+
+.play-overlay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #1db954;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  padding-left: 3px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s, transform 0.25s, background 0.15s;
+}
+
+.song-card:hover .play-overlay,
+.play-overlay:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.play-overlay:hover {
+  background: #3be477;
+  transform: scale(1.08) !important;
+}
+
+@media (hover: none) {
+  .play-overlay {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.song-card.is-current .play-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.song-card.is-current .meta:first-of-type {
+  color: #1db954;
+}
+
+.heart-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--sp-text);
+  transition: transform 0.15s;
+}
+
+.heart-btn:hover {
+  transform: scale(1.15);
+}
+
+.heart-btn.is-liked .heart {
+  color: #1db954;
+}

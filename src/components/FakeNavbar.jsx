@@ -1,5 +1,6 @@
 import { Button } from "react-bootstrap"
 import { FaSun, FaBars } from "react-icons/fa"
+import "./FakeNavbar.css"
 
 function FakeNavbar({ onMenuClick = () => {} }) {
   return (

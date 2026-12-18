@@ -1,4 +1,4 @@
-import { useParams } from "react-router"
+import { useSearchParams } from "react-router"
 import { useDispatch } from "react-redux"
 import { Col, Spinner } from "react-bootstrap"
 import Card from "../components/Card"
@@ -7,13 +7,15 @@ import { useGetResearchSongQuery } from "../redux/songapi"
 import { playQueue } from "../redux/playerSlice"
 
 function SearchResults() {
-  const { name } = useParams()
+  const [searchParams] = useSearchParams()
   const dispatch = useDispatch()
-  const query = useGetResearchSongQuery(name)
+  const name = searchParams.get("q") ?? ""
+  const query = useGetResearchSongQuery(name, { skip: !name })
   const results = query.data?.data ?? []
 
-  console.log(results);
-  
+  if (!name) {
+    return <h2>Inserisci un testo da cercare</h2>
+  }
 
   if (query.isLoading) {
     return (
@@ -41,4 +43,3 @@ function SearchResults() {
 }
 
 export default SearchResults
-

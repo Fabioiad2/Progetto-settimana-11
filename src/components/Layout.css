@@ -1,0 +1,5 @@
+.app-main {
+  margin-left: var(--sidebar-w);
+  padding: 70px 24px calc(var(--player-h) + 24px);
+  min-height: 100vh;
+}

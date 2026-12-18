@@ -1,0 +1,56 @@
+.app-topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 10;
+  background: var(--sp-bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sp-bar-border);
+}
+
+.tb-links {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+
+.tb-links a {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--sp-bar-text);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.tb-links a:hover {
+  color: var(--sp-text);
+}
+
+.theme-toggle {
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .tb-links {
+    display: none;
+  }
+
+  .app-topbar {
+    justify-content: space-between;
+  }
+}

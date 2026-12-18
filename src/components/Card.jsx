@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { FaHeart, FaRegHeart, FaPlay, FaPause } from "react-icons/fa";
 import { togglePlay } from "../redux/playerSlice";
 import { togglePreferiti } from "../redux/likedSlice";
+import "./Card.css";
 
 export default function Card({ image, artistName, artistId, title, songId, song, onPlay }) {
   const dispatch = useDispatch();

@@ -15,7 +15,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="search/:name" element={<SearchResults />} />
+        <Route path="search" element={<SearchResults />} />
         <Route path="search/*" element={<SearchNotFound/>} />
         <Route path="preferiti" element={<Favorites />} />
         <Route path="album/:name" element={<Album />} />

@@ -12,6 +12,7 @@ import {
   FaVolumeMute,
 } from "react-icons/fa"
 import { next, prev, togglePlay, toggleRepeat } from "../redux/playerSlice"
+import "./Player.css"
 
 const formatTime = (s) => {
   const m = Math.floor(s / 60)
