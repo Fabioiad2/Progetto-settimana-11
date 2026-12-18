@@ -10,7 +10,7 @@ function Sidebar() {
     navigate(`search/${searchParams}`)
   }
   return <div>
-    <h1>Spotify</h1>
+    <h1>SpotiFake</h1>
     <Link to={'preferiti'}>Preferiti</Link>
     <Form onSubmit={onSubmit}>
     <FormControl onChange={(e)=>setSearchParams(e.target.value)}/>
