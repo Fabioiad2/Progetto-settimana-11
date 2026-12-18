@@ -1,9 +1,17 @@
 import { Button } from "react-bootstrap"
-import { FaSun } from "react-icons/fa"
+import { FaSun, FaBars } from "react-icons/fa"
 
-function FakeNavbar() {
+function FakeNavbar({ onMenuClick = () => {} }) {
   return (
     <header className="app-topbar">
+      <Button
+        variant="outline-light"
+        className="theme-toggle d-md-none"
+        aria-label="Apri menu"
+        onClick={onMenuClick}
+      >
+        <FaBars />
+      </Button>
       <nav className="tb-links">
         <a href="#">Trending</a>
         <a href="#">Podcast</a>

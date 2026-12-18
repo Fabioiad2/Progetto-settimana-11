@@ -1,19 +1,20 @@
 import { useState } from "react"
-import { Button, Form, FormControl, InputGroup } from "react-bootstrap"
+import { Button, Form, FormControl, InputGroup, Offcanvas } from "react-bootstrap"
 import { Link, useNavigate } from "react-router"
 import { FaHeadphones, FaHome, FaHeart } from "react-icons/fa"
 
-function Sidebar() {
+function Sidebar({ show = false, onHide = () => {} }) {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useState('')
   const onSubmit = (e)=>{
     e.preventDefault()
     navigate(`search/${searchParams}`)
+    onHide()
   }
-  return <aside className="app-sidebar">
-    <Link to="/" className="sb-logo"><FaHeadphones size={30} /> Spoticode</Link>
-    <Link to="/" className="sb-link"><FaHome size={20} /> Home</Link>
-    <Link to={'preferiti'} className="sb-link"><FaHeart size={20} /> Preferiti</Link>
+  const content = <>
+    <Link to="/" className="sb-logo" onClick={onHide}><FaHeadphones size={30} /> Spoticode</Link>
+    <Link to="/" className="sb-link" onClick={onHide}><FaHome size={20} /> Home</Link>
+    <Link to={'preferiti'} className="sb-link" onClick={onHide}><FaHeart size={20} /> Preferiti</Link>
     <Form onSubmit={onSubmit} className="sb-search">
       <InputGroup size="sm">
         <FormControl placeholder="Cerca (min. 3 caratteri)" onChange={(e)=>setSearchParams(e.target.value)}/>
@@ -25,8 +26,14 @@ function Sidebar() {
       <Button variant="outline-light">Login</Button>
       <div className="sb-legal"><a href="#">Cookie Policy</a> | <a href="#">Privacy</a></div>
     </div>
-  </aside>
+  </>
+  return <>
+    <aside className="app-sidebar d-none d-md-flex">{content}</aside>
+    <Offcanvas show={show} onHide={onHide} className="sb-offcanvas d-md-none">
+      <Offcanvas.Header closeButton closeVariant="white" />
+      <Offcanvas.Body className="d-flex flex-column gap-3">{content}</Offcanvas.Body>
+    </Offcanvas>
+  </>
 }
 
 export default Sidebar
-

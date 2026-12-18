@@ -1,4 +1,4 @@
-﻿:root,
+:root,
 [data-bs-theme="dark"] {
   --sp-bg-start: #2f4a72;
   --sp-bg-end: #0b111b;
@@ -119,8 +119,12 @@ a { color: inherit; }
 
 @media (max-width: 768px) {
   :root { --sidebar-w: 0px; }
-  .app-sidebar { display: none; }
   .tb-links { display: none; }
-  .app-topbar { justify-content: flex-end; }
+  .app-topbar { justify-content: space-between; }
 }
 
+
+
+.sb-offcanvas { background: var(--sp-sidebar) !important; color: var(--sp-text); max-width: 80vw; }
+.sb-offcanvas .offcanvas-header { padding-bottom: 0; }
+[data-bs-theme="light"] .sb-offcanvas .btn-close { filter: none; }

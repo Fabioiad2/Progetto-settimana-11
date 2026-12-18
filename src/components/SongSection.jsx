@@ -12,7 +12,7 @@ export default function SongSection({ title, query }) {
     <RowCard>
       <h2 className="page-title">{title}</h2>
       {songs.map(obj => (
-        <Col key={obj.id} sm={12} md={4}>
+        <Col key={obj.id}  sm={12} md={4} lg={3}>
           <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} title={obj.title} />
         </Col>
       ))}

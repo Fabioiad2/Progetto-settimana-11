@@ -28,7 +28,7 @@ function SearchResults() {
       <p>risultati trovati: {results.length}</p>
       <RowCard>
         {results.map(obj=>{
-          return <Col key={obj.id} sm={12} md={4}>
+          return <Col key={obj.id} sm={12} md={4} lg={3}>
           <Card image={obj.album.cover} artistName={obj.artist.name} artistId={obj.artist.id} title={obj.title}/>
           </Col>
         })}
